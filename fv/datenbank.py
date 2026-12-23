@@ -1,4 +1,4 @@
-"""SQLite-Datenbank der Filamentverwaltung.
+"""SQLite-Datenbank von Schichtwerk.
 
 Das Restgewicht einer Spule wird nie gespeichert, sondern immer als Summe
 ihrer Buchungen berechnet (Startbestand +, Verbrauch −, Korrekturen ±).

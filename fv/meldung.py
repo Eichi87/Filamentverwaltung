@@ -49,5 +49,5 @@ def text_aus_abgleich(meldungen: list[dict], gramm_gesamt: float) -> tuple[str, 
     titel = "AMS: " + ("1 Filament fehlt" if len(probleme) == 1 else f"{len(probleme)} Filamente fehlen")
     zeilen = [m["text"] for m in probleme]
     if len(zeilen) > 2:
-        zeilen = zeilen[:1] + [f"… und {len(zeilen) - 1} weitere – Details in der Filamentverwaltung"]
+        zeilen = zeilen[:1] + [f"… und {len(zeilen) - 1} weitere – Details in Schichtwerk"]
     return titel, zeilen

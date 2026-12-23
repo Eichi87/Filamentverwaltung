@@ -1,18 +1,28 @@
-# Filamentverwaltung
+# Schichtwerk
 
 Bestand, Verbrauch und AMS-Belegung für den Bambu Lab P1S – lokal auf dem PC, ohne Dienst im Hintergrund.
 
 ## Einrichten (einmalig)
 
-1. Ordner an einen festen Platz legen, am besten **außerhalb von OneDrive** (z. B. `C:\Users\<Name>\Filamentverwaltung`). Die Datenbank verträgt keine Synchronisierung, während sie geöffnet ist.
+1. Ordner an einen festen Platz legen, am besten **außerhalb von OneDrive** (z. B. `C:\Users\<Name>\Schichtwerk`). Die Datenbank verträgt keine Synchronisierung, während sie geöffnet ist.
 2. `setup.bat` doppelklicken. Das Setup
    - sucht Python (empfohlen 3.12 oder 3.13 von python.org),
    - installiert `pywebview`,
    - legt die Datenbank `daten\filament.db` an,
    - führt den Selbsttest aus (mit eigener Testdatenbank),
-   - legt die Desktop-Verknüpfung **Filamentverwaltung** an,
+   - legt die Desktop-Verknüpfung **Schichtwerk** an,
    - schreibt die Zeile für Bambu Studio in `install_hinweis.txt` und in die Zwischenablage.
 3. In Bambu Studio: **Prozess → Sonstiges → Post-Processing-Skripte** (ggf. Ansicht „Erweitert“), die Zeile einfügen, Prozess-Profil speichern. Das gilt pro Prozess-Profil – bei mehreren Profilen in jedes eintragen.
+
+## Von „Filamentverwaltung“ auf „Schichtwerk“ aktualisieren
+
+Die App hieß früher Filamentverwaltung. Beim Aktualisieren gilt:
+
+1. App schließen und `daten\filament.db` zur Sicherheit kopieren.
+2. Die neuen Dateien in den **bisherigen Ordner** kopieren und vorhandene ersetzen. Den Ordner **nicht umbenennen oder verschieben**: Verknüpfung und die Zeile in Bambu Studio zeigen auf diesen Pfad. Die Datenbank ist im Download nicht enthalten und bleibt erhalten.
+3. Optional `setup.bat` starten. Es legt die Verknüpfung **Schichtwerk** an und entfernt die alte, wenn sie auf denselben Ordner zeigt. Ohne diesen Schritt startet die alte Verknüpfung die neue Version.
+
+In Bambu Studio muss nichts geändert werden.
 
 ## Was wann läuft
 

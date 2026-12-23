@@ -1,1 +1,1 @@
-"""Filamentverwaltung für Bambu Studio / P1S."""
+"""Schichtwerk: Filamentverwaltung für Bambu Studio / P1S."""
