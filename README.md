@@ -1,4 +1,4 @@
-# Filamentverwaltung
+# Schichtwerk
 
 Lokale Filamentverwaltung für einen Bambu Lab P1S mit AMS – ohne Fork von Bambu Studio, ohne Dienst im Netzwerk.
 

@@ -6,4 +6,5 @@ logs/
 __pycache__/
 *.pyc
 install_hinweis.txt
+Schichtwerk starten.bat
 Filamentverwaltung starten.bat

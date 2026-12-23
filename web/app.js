@@ -1,5 +1,5 @@
 "use strict";
-/* Filamentverwaltung – Oberfläche. Kein Framework, keine externen Dateien. */
+/* Schichtwerk – Oberfläche. Kein Framework, keine externen Dateien. */
 
 // ---------------------------------------------------------------- Brücke zur App
 let _bereit = null;
@@ -22,7 +22,7 @@ async function api(name, ...args) {
     const antwort = await fetch("/api/" + name, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(args) });
     r = await antwort.json();
   } else {
-    throw new Error("Keine Verbindung zur App – bitte über die Verknüpfung „Filamentverwaltung“ starten.");
+    throw new Error("Keine Verbindung zur App – bitte über die Verknüpfung „Schichtwerk“ starten.");
   }
   if (!r || !r.ok) throw new Error((r && r.fehler) || "Unbekannter Fehler");
   return r.daten;

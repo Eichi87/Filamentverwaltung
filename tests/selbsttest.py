@@ -1,4 +1,4 @@
-"""Selbsttest der Filamentverwaltung.
+"""Selbsttest von Schichtwerk.
 
 Arbeitet mit einer temporären Datenbank, die echte Datenbank bleibt unberührt.
 Aufruf:  python tests\\selbsttest.py

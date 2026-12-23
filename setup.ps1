@@ -1,10 +1,10 @@
-﻿# Einrichtung der Filamentverwaltung (einmalig ausführen über setup.bat)
+﻿# Einrichtung von Schichtwerk (einmalig ausführen über setup.bat)
 $ErrorActionPreference = "Continue"
 $basis = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $basis
-Write-Host "Filamentverwaltung – Einrichtung in $basis" -ForegroundColor Cyan
+Write-Host "Schichtwerk – Einrichtung in $basis" -ForegroundColor Cyan
 if ($basis -match "OneDrive") {
-    Write-Host "HINWEIS: Der Ordner liegt in OneDrive. Die Datenbank (daten\filament.db) kann durch die Synchronisierung beschädigt werden, wenn sie gleichzeitig auf zwei Geräten geöffnet wird. Besser einen Ordner außerhalb von OneDrive verwenden, z. B. $env:USERPROFILE\Filamentverwaltung." -ForegroundColor Yellow
+    Write-Host "HINWEIS: Der Ordner liegt in OneDrive. Die Datenbank (daten\filament.db) kann durch die Synchronisierung beschädigt werden, wenn sie gleichzeitig auf zwei Geräten geöffnet wird. Besser einen Ordner außerhalb von OneDrive verwenden, z. B. $env:USERPROFILE\Schichtwerk." -ForegroundColor Yellow
 }
 
 # 1. Python finden
@@ -50,18 +50,27 @@ $test = $LASTEXITCODE
 
 # 5. Desktop-Verknüpfung und Startdatei
 $desktop = [Environment]::GetFolderPath("Desktop")
-$lnk = Join-Path $desktop "Filamentverwaltung.lnk"
+$lnk = Join-Path $desktop "Schichtwerk.lnk"
 $ws = New-Object -ComObject WScript.Shell
 $sc = $ws.CreateShortcut($lnk)
 $sc.TargetPath = $pythonw
 $sc.Arguments = '"' + (Join-Path $basis "app.py") + '"'
 $sc.WorkingDirectory = $basis
-$sc.Description = "Filamentverwaltung"
+$sc.Description = "Schichtwerk"
 $icon = Join-Path $basis "web\symbol.ico"
 if (Test-Path $icon) { $sc.IconLocation = $icon }
 $sc.Save()
 Write-Host "Verknüpfung angelegt: $lnk" -ForegroundColor Green
-Set-Content -Path (Join-Path $basis "Filamentverwaltung starten.bat") -Encoding ASCII -Value ('@start "" "' + $pythonw + '" "' + (Join-Path $basis "app.py") + '"')
+Set-Content -Path (Join-Path $basis "Schichtwerk starten.bat") -Encoding ASCII -Value ('@start "" "' + $pythonw + '" "' + (Join-Path $basis "app.py") + '"')
+
+# Verknüpfung und Startdatei mit dem früheren Namen entfernen, aber nur, wenn sie zu diesem Ordner gehören
+$altLnk = Join-Path $desktop "Filamentverwaltung.lnk"
+if ((Test-Path -LiteralPath $lnk) -and (Test-Path -LiteralPath $altLnk) -and ($ws.CreateShortcut($altLnk).Arguments -eq $sc.Arguments)) {
+    Remove-Item -LiteralPath $altLnk
+    Write-Host "Alte Verknüpfung entfernt: $altLnk"
+}
+$altBat = Join-Path $basis "Filamentverwaltung starten.bat"
+if (Test-Path -LiteralPath $altBat) { Remove-Item -LiteralPath $altBat }
 
 # 6. Zeile für Bambu Studio
 $zeile = '"' + $pythonw + '" "' + (Join-Path $basis "hook.py") + '";'

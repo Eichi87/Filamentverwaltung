@@ -1,4 +1,4 @@
-"""Filamentverwaltung – startet das Programmfenster.
+"""Schichtwerk – startet das Programmfenster.
 
 Läuft nur, solange das Fenster offen ist. Kein Server nach außen, kein
 Hintergrunddienst. Ein zweiter Start holt das vorhandene Fenster nach vorn.
@@ -13,7 +13,7 @@ sys.path.insert(0, str(BASIS))
 logging.basicConfig(filename=str(BASIS / "logs" / "app.log"), level=logging.INFO, encoding="utf-8",
                     format="%(asctime)s %(levelname)s %(message)s")
 
-TITEL = "Filamentverwaltung"
+TITEL = "Schichtwerk"
 _MUTEX = None
 
 
@@ -24,6 +24,7 @@ def andere_instanz_aktiv() -> bool:
         return False
     import ctypes
     k32, u32 = ctypes.windll.kernel32, ctypes.windll.user32
+    # Alter Name bleibt, damit auch eine noch offene Vorversion als laufende Instanz erkannt wird
     _MUTEX = k32.CreateMutexW(None, False, "Local\\Filamentverwaltung_Einzelinstanz")
     if k32.GetLastError() == 183:  # ERROR_ALREADY_EXISTS
         hwnd = u32.FindWindowW(None, TITEL)
